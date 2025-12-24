@@ -9,7 +9,7 @@ import { NavbarComponent } from '../../components/navbar/navbar';
   standalone: true,
   imports: [CommonModule, RouterOutlet, SidebarComponent, NavbarComponent],
   templateUrl: './dash-board.html',
-  styleUrl: './dash-board.css',
+  styleUrls: ['./dash-board.css'],
 })
 
 // class  start now  

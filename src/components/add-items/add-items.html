@@ -1,60 +1,107 @@
 <div class="p-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
-  
+
+  <!-- LEFT : ADD ITEM FORM -->
   <div class="lg:col-span-1">
     <div class="bg-white rounded-lg shadow-lg p-6 border border-gray-200 sticky top-6">
+
       <div class="mb-4 border-b pb-2">
         <h2 class="text-xl font-light text-gray-700">Add Item to Batch</h2>
-        <p class="text-xs text-blue-600 font-bold mt-1">Rate: ₹{{ currentSilverRate | number }}/kg</p>
+        <p class="text-xs text-blue-600 font-bold mt-1">
+          Silver Rate: ₹{{ currentSilverRate | number }}/kg
+        </p>
       </div>
 
       <form [formGroup]="itemForm" (ngSubmit)="addToBatch()" class="space-y-4">
-        
+
+        <!-- PRODUCT NAME -->
         <div>
-          <label class="block text-gray-600 text-xs font-bold mb-1">Product Name</label>
-          <input type="text" formControlName="productName" 
-            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-slate-500 text-sm" 
-            placeholder="Item Name">
+          <label class="block text-gray-600 text-xs font-bold mb-1">
+            Product Name
+          </label>
+          <input
+            type="text"
+            formControlName="productName"
+            class="w-full px-3 py-2 border border-gray-300 rounded text-sm"
+            placeholder="Item Name"
+          />
         </div>
 
+        <!-- WEIGHT & RATE -->
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-gray-600 text-xs font-bold mb-1">Weight (g)</label>
-            <input type="number" formControlName="weight" 
-              class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-slate-500 text-sm" 
-              placeholder="0.00">
+            <label class="block text-gray-600 text-xs font-bold mb-1">
+              Weight (grams)
+            </label>
+            <input
+              type="number"
+              formControlName="weight"
+              class="w-full px-3 py-2 border border-gray-300 rounded text-sm"
+              placeholder="0"
+            />
           </div>
+
           <div>
-            <label class="block text-gray-600 text-xs font-bold mb-1">Discount (%)</label>
-            <input type="number" formControlName="discount" 
-              class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-slate-500 text-sm" 
-              placeholder="0">
+            <label class="block text-gray-600 text-xs font-bold mb-1">
+              Selling %
+            </label>
+            <input
+              type="number"
+              formControlName="rate"
+              class="w-full px-3 py-2 border border-gray-300 rounded text-sm"
+              placeholder="80 / 90"
+            />
           </div>
         </div>
 
+        <!-- FINAL PRICE -->
         <div class="bg-gray-50 p-3 rounded text-right">
-          <span class="text-xs text-gray-500 uppercase">Item Price: </span>
-          <span class="font-bold text-slate-700">₹ {{ itemForm.get('finalPrice')?.value | number:'1.2-2' }}</span>
+          <span class="text-xs text-gray-500 uppercase">Item Price:</span>
+          <span class="font-bold text-slate-700">
+            ₹ {{ itemForm.get('finalPrice')?.value | number:'1.2-2' }}
+          </span>
         </div>
 
-        <button type="submit" [disabled]="itemForm.invalid" 
-          class="w-full bg-slate-700 hover:bg-slate-800 text-white font-bold py-2 rounded shadow transition disabled:opacity-50 text-sm">
+        <!-- ADD BUTTON -->
+        <button
+          type="submit"
+          [disabled]="itemForm.invalid"
+          class="w-full bg-slate-700 hover:bg-slate-800 text-white font-bold py-2 rounded shadow disabled:opacity-50 text-sm"
+        >
           Add to List ⬇
         </button>
+
       </form>
     </div>
   </div>
 
+  <!-- RIGHT : BATCH LIST -->
   <div class="lg:col-span-2">
-    
-    <div *ngIf="batchItems.length === 0" class="h-full flex flex-col items-center justify-center text-gray-400 border-2 border-dashed border-gray-300 rounded-lg p-10">
+
+    <!-- EMPTY STATE -->
+    <div
+      *ngIf="batchItems.length === 0"
+      class="h-full flex flex-col items-center justify-center text-gray-400
+             border-2 border-dashed border-gray-300 rounded-lg p-10"
+    >
       <span class="text-4xl mb-2">🛒</span>
       <p>Your batch is empty. Add items from the left.</p>
     </div>
 
-    <div *ngIf="batchItems.length > 0" class="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200">
+    <!-- TABLE -->
+    <div
+      *ngIf="batchItems.length > 0"
+      class="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200"
+    >
       <div class="p-4 bg-gray-50 border-b flex justify-between items-center">
-        <h3 class="font-bold text-gray-700">Current Batch ({{ batchItems.length }} Items)</h3>
-        <button (click)="batchItems = []" class="text-xs text-red-500 hover:underline">Clear All</button>
+        <h3 class="font-bold text-gray-700">
+          Current Batch ({{ batchItems.length }} Items)
+        </h3>
+        <button
+          (click)="batchItems = []"
+          class="text-xs text-red-500 hover:underline"
+        >
+          Clear All
+        </button>
       </div>
 
       <div class="overflow-x-auto">
@@ -63,26 +110,48 @@
             <tr>
               <th class="py-3 px-4 text-left">Product</th>
               <th class="py-3 px-4 text-center">Weight</th>
-              <th class="py-3 px-4 text-center">Disc.</th>
+              <th class="py-3 px-4 text-center">Sell %</th>
+              <th class="py-3 px-4 text-right">Rate / Kg</th>
               <th class="py-3 px-4 text-right">Price</th>
               <th class="py-3 px-4 text-center">Action</th>
             </tr>
           </thead>
+
           <tbody class="text-gray-600">
-            <tr *ngFor="let item of batchItems; let i = index" class="border-b hover:bg-gray-50">
+            <tr
+              *ngFor="let item of batchItems; let i = index"
+              class="border-b hover:bg-gray-50"
+            >
               <td class="py-3 px-4">{{ item.productName }}</td>
               <td class="py-3 px-4 text-center">{{ item.weight }} g</td>
-              <td class="py-3 px-4 text-center text-red-500">{{ item.discount }}%</td>
-              <td class="py-3 px-4 text-right font-medium text-slate-800">₹ {{ item.finalPrice | number:'1.2-2' }}</td>
+              <td class="py-3 px-4 text-center text-red-500">
+                {{ item.rate }}%
+              </td>
+              <td class="py-3 px-4 text-right">
+                ₹ {{ item.ratePerKg | number:'1.2-2' }}
+              </td>
+              <td class="py-3 px-4 text-right font-medium text-slate-800">
+                ₹ {{ item.finalPrice | number:'1.2-2' }}
+              </td>
               <td class="py-3 px-4 text-center">
-                <button (click)="removeFromBatch(i)" class="text-red-500 hover:text-red-700">✕</button>
+                <button
+                  (click)="removeFromBatch(i)"
+                  class="text-red-500 hover:text-red-700"
+                >
+                  ✕
+                </button>
               </td>
             </tr>
           </tbody>
+
           <tfoot class="bg-slate-50 font-bold text-slate-800">
             <tr>
-              <td colspan="3" class="py-4 px-4 text-right uppercase text-xs tracking-wider">Grand Total</td>
-              <td class="py-4 px-4 text-right text-lg">₹ {{ grandTotal | number:'1.2-2' }}</td>
+              <td colspan="4" class="py-4 px-4 text-right uppercase text-xs">
+                Grand Total
+              </td>
+              <td class="py-4 px-4 text-right text-lg">
+                ₹ {{ grandTotal | number:'1.2-2' }}
+              </td>
               <td></td>
             </tr>
           </tfoot>
@@ -90,12 +159,13 @@
       </div>
 
       <div class="p-4 bg-gray-50 border-t flex justify-end">
-        <button (click)="submitBatch()" 
-          class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded shadow-lg transition flex items-center">
-          <span class="mr-2">🚀</span> Submit All to Backend
+        <button
+          (click)="submitBatch()"
+          class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded shadow-lg"
+        >
+          🚀 Save & Next
         </button>
       </div>
     </div>
-
   </div>
 </div>

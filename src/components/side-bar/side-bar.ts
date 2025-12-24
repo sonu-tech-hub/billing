@@ -7,7 +7,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './side-bar.html',
-  styleUrl: './side-bar.css',
+  styleUrls: ['./side-bar.css'],
 })
 export class SidebarComponent {
 

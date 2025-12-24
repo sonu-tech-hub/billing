@@ -1,68 +1,76 @@
-
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
+import { AuthService } from '../../app/services/auth.service';
 
 @Component({
   selector: 'app-login-page',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './login-page.html',
-  styleUrl: './login-page.css',
+  styleUrls: ['./login-page.css'],
 })
 export class LoginPage {
   loginForm: FormGroup;
-  
+  isLoading = false;
+  errorMessage = '';
 
-  private http = inject(HttpClient); 
+  private authService: AuthService = inject(AuthService);
+  private router = inject(Router);
+  private fb = inject(FormBuilder);
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor() {
     this.loginForm = this.fb.group({
       name: ['', Validators.required],
       mobile: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
-      silverRate: ['', Validators.required]
+      silverRate: ['', [Validators.required, Validators.min(0)]]
     });
   }
 
-  onSubmit() {
-    if (this.loginForm.valid) {
-      const { name, mobile, silverRate } = this.loginForm.value;
-
-      // 1. Store Silver Rate in Cookies (Native JS method)
-      // Expires in 1 day (86400 seconds)
-      document.cookie = `silverRate=${silverRate}; path=/; max-age=86400; SameSite=Strict`;
-      console.log('Cookie Saved: Silver Rate = ' + silverRate);
-
-      // 2. Prepare payload for Backend (sending for the  backend)
-      const payload = {
-        name: name,
-        mobile: mobile
-      };
-
-      // 3. data ready to send
-      console.log('Sending to Backend:', payload);
-      this.router.navigate(['dashboard']);
-      // Actual code would look like:
-      // this.http.post('YOUR_API_URL/login', payload).subscribe({
-      // next: (response) => {
-        // Assuming backend response is: { token: "eyJhbGci..." }
-        // if (response.token) {
-          // this.processToken(response.token);
-        // }
-      // },
-      // error: (err) => {
-        // console.error('Login Failed', err);
-        // alert('Invalid phone number ');
-      // }
-    // });
-      // 
-      // });
-      
-      alert('Login Successful! Silver Rate saved to cookies.');
-    } else {
+  onSubmit(): void {
+    if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
+      return;
     }
+
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    const { name, mobile, silverRate } = this.loginForm.value;
+    console.log('Login attempt with:', name, mobile, silverRate);
+
+    // Store silverRate in cookie (7 days)
+    document.cookie = `silverRate=${silverRate}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Strict`;
+
+    // Call auth service login
+    
+    this.authService.login(name, mobile).subscribe({
+      next: (response: any) => {
+        // Auth service already handles token storage and silverRate cookie
+        console.log('Login successful, token received');
+        alert('Login Successful!');
+        this.router.navigate(['/dashboard']);
+      },
+
+
+      // login process End 
+      error: (err: any) => {
+        this.isLoading = false;
+        this.errorMessage = err?.error?.message || 'Login failed. Please try again.';
+        console.error('Login error this:', err);
+        alert(this.errorMessage);
+      }
+    });
+
+
+    // TEMP BYPASS LOGIN FOR DEV
+    // this.bypassLogin();
+    
   }
+//   private bypassLogin(): void {
+//   localStorage.setItem('authToken', 'dev-token'); // TEMP token setup
+//   alert('Temporarily logged in (dev)');
+//   this.router.navigate(['/dashboard']);
+// }
 }

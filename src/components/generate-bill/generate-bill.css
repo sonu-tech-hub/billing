@@ -1,0 +1,27 @@
+@media print {
+  @page {
+    size: A5 portrait;
+    margin: 5mm;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  .printable-bill {
+    width: 210mm;
+    margin: 0 auto;
+    padding: 0;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  .bg-gray-500 {
+    background: white !important;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}

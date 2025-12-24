@@ -32,15 +32,14 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
           </svg>
           <input 
-            type="tel" 
-            formControlName="mobile"
-            placeholder="Mobile No." 
+            type="password" 
+            formControlName="password"
+            placeholder="Password" 
             class="appearance-none bg-transparent border-none w-full text-gray-700 mr-3 py-1 px-2 leading-tight focus:outline-none"
           >
         </div>
-        <div *ngIf="loginForm.get('mobile')?.touched && loginForm.get('mobile')?.invalid" class="absolute text-xs text-red-500 mt-1">
-          Valid 10-digit number required.
-        </div>
+        <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid" class="absolute text-xs text-red-500 mt-1">
+          Password is required.
       </div>
 
       <div class="relative">

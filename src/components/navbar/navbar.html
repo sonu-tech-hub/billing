@@ -3,19 +3,12 @@
         <button (click)="toggleMenu()" class="text-gray-600 text-xl">☰</button>
       </div>
       <h2 class="text-xl font-semibold text-gray-800">Billing Web</h2>
-      <nav class="flex flex-col md:hidden items-center space-y-2">
-        <a routerLink="/dashboard" routerLinkActive="text-blue-600" class="text-gray-700 hover:text-blue-600">Dashboard</a>
-        <a routerLink="/dashboard/add-items" routerLinkActive="text-blue-600" class="text-gray-700 hover:text-blue-600">Add Items</a>
-        <!-- Add more menu items here as needed -->
-      </nav>
       <div class="flex items-center space-x-4">
         <div class="text-sm text-right hidden sm:block">
           <p class="text-gray-900 font-medium">Admin User</p>
-          <!-- <p class="text-gray-500 text-xs">admin@store.com</p> -->
+          
         </div>
-        <!-- <div class="h-10 w-10 rounded-full bg-slate-300 flex items-center justify-center text-slate-600 font-bold">
-          AU
-        </div> -->
+        
       </div>
       <!-- Mobile Menu -->
       <div *ngIf="isMenuOpen" class="absolute top-full left-0 w-full bg-white shadow-md md:hidden">
